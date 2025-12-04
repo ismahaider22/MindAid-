@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindAid - Psychological First Aid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+       :root {
+            --soft-blue: #A3D8F4;
+            --white: #F6FFF8;
+            --navy: #2E4057;
+            --light-blue: #8BC8E8;
+            --dark-navy: #1E3047;
+        }
+       body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+       h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+       h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+       h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+       h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+       /* Navbar */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+       .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+       .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--soft-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+       .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+       .nav-links a {
+            color: var(--navy);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+       .nav-links a:hover {
+            color: var(--soft-blue);
+        }
+       .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+       .btn-primary {
+            background-color: var(--soft-blue);
+            color: var(--navy);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+       .btn-primary:hover {
+            background-color: var(--light-blue);
+        }
+       .btn-secondary {
+            background-color: var(--navy);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+       .btn-secondary:hover {
+            background-color: var(--dark-navy);
+        }
+       .btn-outline {
+            background-color: transparent;
+            color: var(--navy);
+            border: 2px solid var(--soft-blue);
+        }
+       .btn-outline:hover {
+            background-color: rgba(163, 216, 244, 0.1);
+        }
+       /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--navy);
+        }
+       /* Footer */
+        .footer {
+            background-color: var(--navy);
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+       .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+       .footer h4 {
+            margin-bottom: 1rem;
+            color: var(--soft-blue);
+        }
+       .footer ul {
+            list-style: none;
+        }
+       .footer ul li {
+            margin-bottom: 0.5rem;
+        }
+       .footer a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+       .footer a:hover {
+            opacity: 1;
+        }
+       .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+       /* Page Container */
+        .page {
+            display: none;
+        }
+       .page.active {
+            display: block;
+        }
+       .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+       /* Landing Page */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 2rem;
+        }
+       .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+       .hero-text h1 {
+            margin-bottom: 1.5rem;
+        }
+       .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+       .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+       .hero-buttons .btn {
+            padding: 1rem 2rem;
+        }
+       .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--soft-blue) 0%, var(--light-blue) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+       .features {
+            padding: 4rem 2rem;
+            background-color: white;
+        }
+       .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+       .feature-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+       .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+        }
+       .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--soft-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+       .cta-section {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+       .cta-section h2 {
+            margin-bottom: 1.5rem;
+        }
+       .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+       /* Login Page */
+        .login-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+       .login-card {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+       .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5e5e5;
+        }
+       .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--navy);
+            opacity: 0.6;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.3s;
+        }
+       .tab.active {
+            opacity: 1;
+            border-bottom-color: var(--soft-blue);
+        }
+       .form-group {
+            margin-bottom: 1.5rem;
+        }
+       .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+       .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+        }
+       .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--soft-blue);
+        }
+       .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+       /* Slider */
+        .slider-container {
+            margin: 2rem 0;
+        }
+       .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+       .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e5e5;
+            outline: none;
+        }
+       .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--soft-blue);
+            cursor: pointer;
+        }
+       .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--soft-blue);
+            cursor: pointer;
+            border: none;
+        }
+       /* Cards */
+        .card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+       .card h3 {
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+       .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+       /* Chat Interface */
+        .chat-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            height: calc(100vh - 200px);
+        }
+       .chat-main {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+       .chat-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid #e5e5e5;
+        }
+       .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+       .message {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+       .message.user {
+            flex-direction: row-reverse;
+        }
+       .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--soft-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+       .message-content {
+            background-color: #f5f5f5;
+            padding: 1rem;
+            border-radius: 12px;
+            max-width: 70%;
+        }
+       .message.user .message-content {
+            background-color: var(--soft-blue);
+            color: var(--navy);
+        }
+       .chat-input-container {
+            padding: 1.5rem;
+            border-top: 2px solid #e5e5e5;
+            display: flex;
+            gap: 1rem;
+        }
+       .chat-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+       .chat-sidebar {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+        }
+       .suggestion-chip {
+            background-color: var(--white);
+            border: 2px solid var(--soft-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            width: 100%;
+            text-align: left;
+        }
+       .suggestion-chip:hover {
+            background-color: var(--soft-blue);
+        }
+        /* Professionals */
+        .filters {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+       .professional-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+       .professional-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+        }
+       .professional-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+       .professional-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--soft-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+       .professional-info {
+            flex: 1;
+        }
+       .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: var(--soft-blue);
+            color: var(--navy);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+        }
+       /* Tabs Content */
+        .tab-content {
+            display: none;
+        }
+       .tab-content.active {
+            display: block;
+        }
+       /* Rating */
+        .rating {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 2rem;
+            margin: 1rem 0;
+        }
+       .star {
+            cursor: pointer;
+            color: #e5e5e5;
+            transition: color 0.3s;
+        }
+       .star.active,
+        .star:hover {
+            color: #ffc107;
+        }
+       /* Settings */
+        .settings-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+       .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+       .settings-item:last-child {
+            border-bottom: none;
+        }
+       /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+       .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+       .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+       .switch-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+       .switch input:checked + .switch-slider {
+            background-color: var(--soft-blue);
+        }
+       .switch input:checked + .switch-slider:before {
+            transform: translateX(26px);
+        }
+       /* Breathing Exercise */
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--soft-blue) 0%, var(--light-blue) 100%);
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            animation: breathe 8s ease-in-out infinite;
+        }
+       @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+       /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+           .mobile-menu-btn {
+                display: block;
+            }
+           .hero-content {
+                grid-template-columns: 1fr;
+            }
+           .hero-text {
+                text-align: center;
+            }
+           .hero-buttons {
+                justify-content: center;
+            }
+           h1 {
+                font-size: 2rem;
+            }
+           h2 {
+                font-size: 1.5rem;
+            }
+           .chat-container {
+                grid-template-columns: 1fr;
+            }
+           .chat-sidebar {
+                display: none;
+            }
+           .filters {
+                grid-template-columns: 1fr;
+            }
+        }
+       /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+       .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+       .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+       .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo" onclick="navigateTo('landing')">
+                <div class="logo-icon">❤️</div>
+                <span>MindAid</span>
+            </a>
+            <ul class="nav-links">
+                <li><a onclick="navigateTo('landing')">Home</a></li>
+                <li><a onclick="navigateTo('learn')">Learn</a></li>
+                <li><a onclick="navigateTo('chat')">Chat</a></li>
+                <li><a onclick="navigateTo('professionals')">Professionals</a></li>
+                <li><a onclick="navigateTo('feedback')">Feedback</a></li>
+                <li><a onclick="navigateTo('login')">Login</a></li>
+                <li><button class="btn btn-primary" onclick="navigateTo('symptom')">Get Started</button></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+   <!-- Landing Page -->
+    <div id="landing" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Your Mental Wellness Journey Starts Here</h1>
+                    <p>Get immediate psychological first aid and support for mental health challenges. We're here to help you understand, cope, and heal.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('symptom')">Start Now</button>
+                        <button class="btn btn-outline" onclick="navigateTo('learn')">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    🧠
+                </div>
+            </div>
+        </section>
+       <section class="features">
+            <div class="container">
+                <h2 class="text-center mb-4">How MindAid Helps You</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Symptom Assessment</h3>
+                        <p>Track your mood, sleep, energy, and focus with our interactive tools to understand your mental health patterns.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Personalized Guidance</h3>
+                        <p>Receive tailored first aid strategies including breathing exercises, lifestyle tips, and coping mechanisms.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>24/7 AI Support</h3>
+                        <p>Chat with our empathetic AI assistant anytime you need immediate support and guidance.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍⚕️</div>
+                        <h3>Professional Referrals</h3>
+                        <p>Connect with licensed therapists and psychiatrists when you're ready for professional help.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Educational Resources</h3>
+                        <p>Access articles, videos, and exercises to learn more about mental health and wellness.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Private & Secure</h3>
+                        <p>Your privacy matters. All your data is encrypted and securely stored.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+       <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Take the First Step?</h2>
+                <p>Start your journey to better mental health today</p>
+                <button class="btn btn-secondary" onclick="navigateTo('symptom')">Begin Symptom Check</button>
+            </div>
+        </section>
+    </div>
+   <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="login-container">
+            <div class="login-card">
+                <h2 class="text-center mb-3">Welcome to MindAid</h2>
+                <div class="tabs">
+                    <button class="tab active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="tab" onclick="switchAuthTab('signup')">Sign Up</button>
+                </div>
+               <!-- Login Form -->
+                <form id="loginForm" class="tab-content active" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Login</button>
+                </form>
+               <!-- Signup Form -->
+                <form id="signupForm" class="tab-content" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+   <!-- Symptom Check Page -->
+    <div id="symptom" class="page">
+        <div class="container">
+            <h2 class="text-center mb-4">How are you feeling today?</h2>
+            <div class="card">
+                <form onsubmit="handleSymptomSubmit(event)">
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <label>Mood Level</label>
+                            <span id="moodValue">5</span>
+                        </div>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="mood" oninput="updateSlider('mood')">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.875rem; opacity: 0.7; margin-top: 0.5rem;">
+                            <span>Very Low</span>
+                            <span>Very High</span>
+                        </div>
+                    </div>
+                   <div class="slider-container">
+                        <div class="slider-label">
+                            <label>Sleep Quality</label>
+                            <span id="sleepValue">5</span>
+                        </div>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="sleep" oninput="updateSlider('sleep')">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.875rem; opacity: 0.7; margin-top: 0.5rem;">
+                            <span>Very Poor</span>
+                            <span>Excellent</span>
+                        </div>
+                    </div>
+                   <div class="slider-container">
+                        <div class="slider-label">
+                            <label>Energy Level</label>
+                            <span id="energyValue">5</span>
+                        </div>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="energy" oninput="updateSlider('energy')">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.875rem; opacity: 0.7; margin-top: 0.5rem;">
+                            <span>Exhausted</span>
+                            <span>Energized</span>
+                        </div>
+                    </div>
+                   <div class="slider-container">
+                        <div class="slider-label">
+                            <label>Focus & Concentration</label>
+                            <span id="focusValue">5</span>
+                        </div>
+                        <input type="range" min="1" max="10" value="5" class="slider" id="focus" oninput="updateSlider('focus')">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.875rem; opacity: 0.7; margin-top: 0.5rem;">
+                            <span>Can't Focus</span>
+                            <span>Highly Focused</span>
+                        </div>
+                    </div>
+                   <div class="form-group">
+                        <label>Additional Symptoms (Optional)</label>
+                        <textarea placeholder="Describe any other symptoms you're experiencing..."></textarea>
+                    </div>
+                   <button type="submit" class="btn btn-primary" style="width: 100%;">Get Your First Aid Plan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    ```html
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <h4>MindAid</h4>
+                <p>Your partner in mental wellness. Providing psychological first aid and support when you need it most.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="navigateTo('landing')">Home</a></li>
+                    <li><a href="#" onclick="navigateTo('symptom')">Symptom Check</a></li>
+                    <li><a href="#" onclick="navigateTo('professionals')">Find Professionals</a></li>
+                    <li><a href="#" onclick="navigateTo('learn')">Learn</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Crisis Hotlines</a></li>
+                    <li><a href="#">Mental Health Articles</a></li>
+                    <li><a href="#">Community Forums</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">support@mindaid.com</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MindAid. All rights reserved. | If you're in crisis, please call 988 (Suicide & Crisis Lifeline)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(page).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Auth tabs
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Form').classList.add('active');
+        }
+
+        // Content tabs
+        function switchContentTab(tab) {
+            const tabs = document.querySelectorAll('#learn .tabs .tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('articlesContent').classList.remove('active');
+            document.getElementById('videosContent').classList.remove('active');
+            document.getElementById('exercisesContent').classList.remove('active');
+            
+            document.getElementById(tab + 'Content').classList.add('active');
+        }
+
+        // Slider update
+        function updateSlider(id) {
+            const slider = document.getElementById(id);
+            document.getElementById(id + 'Value').textContent = slider.value;
+        }
+
+        // Forms
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('Login successful!');
+            navigateTo('symptom');
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            alert('Account created successfully!');
+            navigateTo('symptom');
+        }
+
+        function handleSymptomSubmit(e) {
+            e.preventDefault();
+            navigateTo('firstaid');
+        }
+
+        function handleFeedbackSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your feedback!');
+            e.target.reset();
+            // Reset stars
+            document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+        }
+
+        // Rating
+        let selectedRating = 0;
+        function setRating(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Chat
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatMessages = document.getElementById('chatMessages');
+                
+                // Add user message
+                chatMessages.innerHTML += `
+                    <div class="message user">
+                        <div class="message-avatar">👤</div>
+                        <div class="message-content">
+                            <p>${message}</p>
+                        </div>
+                    </div>
+                `;
+                
+                input.value = '';
+                
+                // Simulate bot response
+                setTimeout(() => {
+                    const responses = [
+                        "I understand how you're feeling. Let's work through this together.",
+                        "Thank you for sharing that with me. Can you tell me more?",
+                        "That's a valid concern. Here are some strategies that might help...",
+                        "I'm here to support you. Have you tried any coping techniques?",
+                        "It's important to acknowledge your feelings. What would help you feel better right now?"
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    
+                    chatMessages.innerHTML += `
+                        <div class="message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>${randomResponse}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+                
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        function sendSuggestion(text) {
+            document.getElementById('chatInput').value = text;
+            sendMessage();
+        }
+
+        function handleChatEnter(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
+```
+
