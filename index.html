@@ -862,6 +862,611 @@
         </div>
     </div>
     ```html
+    ```html
+    <!-- First Aid Plan Page -->
+    <div id="firstaid" class="page">
+        <div class="container">
+            <h2 class="text-center mb-4">Your Personalized First Aid Plan</h2>
+            
+            <div class="card">
+                <h3>🎯 Your Assessment Results</h3>
+                <p>Based on your responses, here's what we've identified and recommend:</p>
+                <div class="card-grid">
+                    <div style="background-color: var(--white); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--soft-blue);">
+                        <strong>Mood:</strong> <span id="resultMood">Moderate</span>
+                    </div>
+                    <div style="background-color: var(--white); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--soft-blue);">
+                        <strong>Sleep:</strong> <span id="resultSleep">Fair</span>
+                    </div>
+                    <div style="background-color: var(--white); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--soft-blue);">
+                        <strong>Energy:</strong> <span id="resultEnergy">Moderate</span>
+                    </div>
+                    <div style="background-color: var(--white); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--soft-blue);">
+                        <strong>Focus:</strong> <span id="resultFocus">Fair</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🧘 Immediate Coping Strategies</h3>
+                <h4>Breathing Exercise</h4>
+                <p class="text-center">Follow the circle - Breathe in as it expands, breathe out as it contracts</p>
+                <div class="breathing-circle">Breathe</div>
+                <p class="text-center" style="opacity: 0.7;">4 seconds in • 4 seconds hold • 4 seconds out</p>
+            </div>
+
+            <div class="card">
+                <h3>💡 Recommended Actions</h3>
+                <ul style="line-height: 2;">
+                    <li>✅ Practice the 4-4-4 breathing exercise for 5 minutes daily</li>
+                    <li>✅ Maintain a consistent sleep schedule (aim for 7-9 hours)</li>
+                    <li>✅ Take short walks outdoors for natural light exposure</li>
+                    <li>✅ Limit caffeine intake, especially after 2 PM</li>
+                    <li>✅ Journal your thoughts before bedtime</li>
+                    <li>✅ Connect with a friend or loved one today</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📞 When to Seek Professional Help</h3>
+                <p>Consider reaching out to a mental health professional if:</p>
+                <ul style="line-height: 2;">
+                    <li>🔴 Symptoms persist for more than 2 weeks</li>
+                    <li>🔴 You have thoughts of self-harm</li>
+                    <li>🔴 Daily activities become difficult to manage</li>
+                    <li>🔴 You feel overwhelmed and unable to cope</li>
+                </ul>
+                <button class="btn btn-secondary mt-3" onclick="navigateTo('professionals')">Find a Professional</button>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-primary" onclick="navigateTo('chat')">Chat with AI Support</button>
+                <button class="btn btn-outline" onclick="navigateTo('learn')" style="margin-left: 1rem;">Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Page -->
+    <div id="chat" class="page">
+        <div class="container">
+            <h2 class="mb-4">AI Support Chat</h2>
+            <div class="chat-container">
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <h3>MindAid Assistant</h3>
+                        <p style="opacity: 0.7;">I'm here to listen and support you 24/7</p>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Hello! I'm here to support you. How are you feeling today?</p>
+                            </div>
+                        </div>
+                        <div class="message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>You can share anything that's on your mind, and I'll do my best to help you work through it.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." onkeypress="handleChatEnter(event)">
+                        <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+                <div class="chat-sidebar">
+                    <h4 class="mb-3">Quick Topics</h4>
+                    <div class="suggestion-chip" onclick="sendSuggestion('I\'m feeling anxious')">😰 Feeling anxious</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('I can\'t sleep well')">😴 Sleep problems</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('I feel lonely')">😔 Feeling lonely</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('I\'m stressed about work')">💼 Work stress</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('I need coping strategies')">🎯 Coping strategies</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('Tell me about breathing exercises')">🧘 Breathing exercises</div>
+                    
+                    <h4 class="mb-3 mt-4">Resources</h4>
+                    <div style="background-color: var(--white); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <strong>Crisis Hotline</strong>
+                        <p style="font-size: 1.5rem; color: var(--navy); margin: 0.5rem 0;">988</p>
+                        <p style="font-size: 0.875rem; opacity: 0.7;">24/7 Suicide & Crisis Lifeline</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professionals Page -->
+    <div id="professionals" class="page">
+        <div class="container">
+            <h2 class="mb-4">Find Mental Health Professionals</h2>
+            
+            <div class="filters">
+                <div class="form-group">
+                    <label>Specialty</label>
+                    <select>
+                        <option>All Specialties</option>
+                        <option>Depression & Anxiety</option>
+                        <option>Trauma & PTSD</option>
+                        <option>Relationship Issues</option>
+                        <option>Addiction</option>
+                        <option>Child & Adolescent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" placeholder="Enter city or zip code">
+                </div>
+                <div class="form-group">
+                    <label>Availability</label>
+                    <select>
+                        <option>All Times</option>
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Weekend</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select>
+                        <option>All Types</option>
+                        <option>Psychologist</option>
+                        <option>Psychiatrist</option>
+                        <option>Therapist</option>
+                        <option>Counselor</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">👨‍⚕️</div>
+                    <div class="professional-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <p style="opacity: 0.7;">Licensed Clinical Psychologist</p>
+                        <div>
+                            <span class="badge">Depression</span>
+                            <span class="badge">Anxiety</span>
+                            <span class="badge">CBT</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin: 1rem 0;">15+ years of experience helping individuals overcome anxiety, depression, and life transitions. Specializes in Cognitive Behavioral Therapy and mindfulness-based approaches.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <div>📍 New York, NY</div>
+                    <div>💰 $150-200/session</div>
+                    <div>⭐ 4.9/5 (127 reviews)</div>
+                    <div>📅 Available: Mon-Fri</div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary">Book Appointment</button>
+                    <button class="btn btn-outline" style="margin-left: 0.5rem;">View Profile</button>
+                </div>
+            </div>
+
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">👩‍⚕️</div>
+                    <div class="professional-info">
+                        <h3>Dr. Michael Chen</h3>
+                        <p style="opacity: 0.7;">Board-Certified Psychiatrist</p>
+                        <div>
+                            <span class="badge">Medication Management</span>
+                            <span class="badge">Bipolar Disorder</span>
+                            <span class="badge">ADHD</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin: 1rem 0;">Specializes in medication management and treatment of mood disorders. Combines psychiatric care with therapeutic support for comprehensive treatment.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <div>📍 Los Angeles, CA</div>
+                    <div>💰 $200-250/session</div>
+                    <div>⭐ 4.8/5 (93 reviews)</div>
+                    <div>📅 Available: Tue-Sat</div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary">Book Appointment</button>
+                    <button class="btn btn-outline" style="margin-left: 0.5rem;">View Profile</button>
+                </div>
+            </div>
+
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">👨‍⚕️</div>
+                    <div class="professional-info">
+                        <h3>Emily Rodriguez, LMFT</h3>
+                        <p style="opacity: 0.7;">Licensed Marriage & Family Therapist</p>
+                        <div>
+                            <span class="badge">Couples Therapy</span>
+                            <span class="badge">Family Conflict</span>
+                            <span class="badge">Communication</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin: 1rem 0;">Helps couples and families improve communication and resolve conflicts. Uses evidence-based approaches to strengthen relationships and promote healing.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <div>📍 Chicago, IL</div>
+                    <div>💰 $120-180/session</div>
+                    <div>⭐ 5.0/5 (156 reviews)</div>
+                    <div>📅 Available: Mon-Thu</div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary">Book Appointment</button>
+                    <button class="btn btn-outline" style="margin-left: 0.5rem;">View Profile</button>
+                </div>
+            </div>
+
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">👩‍⚕️</div>
+                    <div class="professional-info">
+                        <h3>Dr. James Williams</h3>
+                        <p style="opacity: 0.7;">Clinical Psychologist</p>
+                        <div>
+                            <span class="badge">Trauma</span>
+                            <span class="badge">PTSD</span>
+                            <span class="badge">EMDR</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin: 1rem 0;">Specializes in trauma recovery using EMDR and other evidence-based therapies. Compassionate approach to helping individuals heal from traumatic experiences.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <div>📍 Seattle, WA</div>
+                    <div>💰 $180-220/session</div>
+                    <div>⭐ 4.9/5 (84 reviews)</div>
+                    <div>📅 Available: Wed-Sun</div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary">Book Appointment</button>
+                    <button class="btn btn-outline" style="margin-left: 0.5rem;">View Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learn Page -->
+    <div id="learn" class="page">
+        <div class="container">
+            <h2 class="text-center mb-4">Mental Health Education</h2>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="switchContentTab('articles')">Articles</button>
+                <button class="tab" onclick="switchContentTab('videos')">Videos</button>
+                <button class="tab" onclick="switchContentTab('exercises')">Exercises</button>
+            </div>
+
+            <!-- Articles Tab -->
+            <div id="articlesContent" class="tab-content active">
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Understanding Anxiety</h3>
+                        <p>Learn about the different types of anxiety disorders, their symptoms, and effective coping strategies.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">📖 5 min read</span>
+                        <button class="btn btn-outline mt-2" style="width: 100%;">Read Article</button>
+                    </div>
+                    <div class="card">
+                        <h3>Depression: Signs & Support</h3>
+                        <p>Recognize the warning signs of depression and discover evidence-based approaches to managing symptoms.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">📖 7 min read</span>
+                        <button class="btn btn-outline mt-2" style="width: 100%;">Read Article</button>
+                    </div>
+                    <div class="card">
+                        <h3>The Power of Sleep</h3>
+                        <p>Understand the connection between sleep and mental health, plus tips for better sleep hygiene.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">📖 6 min read</span>
+                        <button class="btn btn-outline mt-2" style="width: 100%;">Read Article</button>
+                    </div>
+                    <div class="card">
+                        <h3>Stress Management Techniques</h3>
+                        <p>Practical strategies to reduce stress and build resilience in your daily life.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">📖 8 min read</span>
+                        <button class="btn btn-outline mt-2" style="width: 100%;">Read Article</button>
+                    </div>
+                    <div class="card">
+                        <h3>Building Healthy Relationships</h3>
+                        <p>Tips for improving communication and strengthening connections with others.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">📖 6 min read</span>
+                        <button class="btn btn-outline mt-2" style="width: 100%;">Read Article</button>
+                    </div>
+                    <div class="card">
+                        <h3>Mindfulness & Meditation</h3>
+                        <p>Introduction to mindfulness practices and how they can improve your mental wellbeing.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">📖 5 min read</span>
+                        <button class="btn btn-outline mt-2" style="width: 100%;">Read Article</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos Tab -->
+            <div id="videosContent" class="tab-content">
+                <div class="card-grid">
+                    <div class="card">
+                        <div style="width: 100%; height: 180px; background: linear-gradient(135deg, var(--soft-blue) 0%, var(--light-blue) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1rem;">▶️</div>
+                        <h3>5-Minute Breathing Exercise</h3>
+                        <p>Follow along with this guided breathing exercise to reduce anxiety and stress.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">⏱️ 5 minutes</span>
+                    </div>
+                    <div class="card">
+                        <div style="width: 100%; height: 180px; background: linear-gradient(135deg, var(--soft-blue) 0%, var(--light-blue) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1rem;">▶️</div>
+                        <h3>Understanding Your Emotions</h3>
+                        <p>Learn how to identify and process your emotions in a healthy way.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">⏱️ 12 minutes</span>
+                    </div>
+                    <div class="card">
+                        <div style="width: 100%; height: 180px; background: linear-gradient(135deg, var(--soft-blue) 0%, var(--light-blue) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1rem;">▶️</div>
+                        <h3>Progressive Muscle Relaxation</h3>
+                        <p>A guided exercise to release physical tension and promote relaxation.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">⏱️ 15 minutes</span>
+                    </div>
+                    <div class="card">
+                        <div style="width: 100%; height: 180px; background: linear-gradient(135deg, var(--soft-blue) 0%, var(--light-blue) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1rem;">▶️</div>
+                        <h3>Mindful Meditation for Beginners</h3>
+                        <p>Start your meditation practice with this beginner-friendly guided session.</p>
+                        <span style="opacity: 0.7; font-size: 0.875rem;">⏱️ 10 minutes</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercises Tab -->
+            <div id="exercisesContent" class="tab-content">
+                <div class="card">
+                    <h3>Gratitude Journaling</h3>
+                    <p>Take a moment to write down three things you're grateful for today. Regular gratitude practice can improve mood and overall wellbeing.</p>
+                    <textarea class="form-group" style="width: 100%; margin-top: 1rem;" placeholder="1. I'm grateful for...&#10;2. I'm grateful for...&#10;3. I'm grateful for..."></textarea>
+                    <button class="btn btn-primary mt-2">Save Entry</button>
+                </div>
+
+                <div class="card">
+                    <h3>Thought Reframing Exercise</h3>
+                    <p>Identify a negative thought and practice reframing it in a more balanced way.</p>
+                    <div class="form-group">
+                        <label>Negative Thought:</label>
+                        <input type="text" placeholder="e.g., I'm not good enough">
+                    </div>
+                    <div class="form-group">
+                        <label>Evidence For:</label>
+                        <textarea placeholder="What supports this thought?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Evidence Against:</label>
+                        <textarea placeholder="What contradicts this thought?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Balanced Thought:</label>
+                        <textarea placeholder="A more balanced perspective..."></textarea>
+                    </div>
+                    <button class="btn btn-primary">Complete Exercise</button>
+                </div>
+
+                <div class="card">
+                    <h3>Body Scan Meditation</h3>
+                    <p>Find a comfortable position and take a few moments to scan through your body, noticing any areas of tension or discomfort.</p>
+                    <ol style="line-height: 2; margin: 1rem 0;">
+                        <li>Close your eyes and take three deep breaths</li>
+                        <li>Start at the top of your head, notice any sensations</li>
+                        <li>Slowly move your attention down through your body</li>
+                        <li>When you notice tension, breathe into that area</li>
+                        <li>Continue until you've scanned your entire body</li>
+                    </ol>
+                    <button class="btn btn-primary">Start Guided Audio</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Page -->
+    <div id="feedback" class="page">
+        <div class="container">
+            <h2 class="text-center mb-4">We Value Your Feedback</h2>
+            
+            <div class="login-card" style="max-width: 800px; margin: 0 auto;">
+                <p class="text-center mb-4">Your feedback helps us improve MindAid and better serve our community. Please take a moment to share your experience.</p>
+                
+                <form onsubmit="handleFeedbackSubmit(event)">
+                    <div class="form-group">
+                        <label>How would you rate your overall experience?</label>
+                        <div class="rating">
+                            <span class="star" onclick="setRating(1)">★</span>
+                            <span class="star" onclick="setRating(2)">★</span>
+                            <span class="star" onclick="setRating(3)">★</span>
+                            <span class="star" onclick="setRating(4)">★</span>
+                            <span class="star" onclick="setRating(5)">★</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Which features did you find most helpful?</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="features" value="symptom">
+                                <span>Symptom Checker</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="features" value="firstaid">
+                                <span>First Aid Guidance</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="features" value="chat">
+                                <span>AI Chat Support</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="features" value="professionals">
+                                <span>Professional Referrals</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="features" value="learn">
+                                <span>Educational Resources</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>What could we improve?</label>
+                        <textarea placeholder="Share your suggestions for improvement..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Would you recommend MindAid to others?</label>
+                        <select required>
+                            <option value="">Select an option</option>
+                            <option value="definitely">Definitely</option>
+                            <option value="probably">Probably</option>
+                            <option value="not-sure">Not Sure</option>
+                            <option value="probably-not">Probably Not</option>
+                            <option value="definitely-not">Definitely Not</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Comments (Optional)</label>
+                        <textarea placeholder="Any other thoughts you'd like to share?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email (Optional - if you'd like us to follow up)</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Feedback</button>
+                </form>
+            </div>
+
+            <div class="card-grid" style="margin-top: 3rem;">
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <h3>4.8/5</h3>
+                    <p>Average User Rating</p>
+                    <p style="opacity: 0.7; font-size: 0.875rem;">Based on 1,247 reviews</p>
+                </div>
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">👥</div>
+                    <h3>10,000+</h3>
+                    <p>Active Users</p>
+                    <p style="opacity: 0.7; font-size: 0.875rem;">Helped this month</p>
+                </div>
+                <div class="card text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+                    <h3>50,000+</h3>
+                    <p>Support Sessions</p>
+                    <p style="opacity: 0.7; font-size: 0.875rem;">Conversations completed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div id="settings" class="page">
+        <div class="container">
+            <h2 class="mb-4">Settings & Profile</h2>
+
+            <div class="settings-section">
+                <h3 class="mb-3">Profile Information</h3>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" value="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" value="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="+1 (555) 000-0000">
+                </div>
+                <button class="btn btn-primary">Save Changes</button>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="mb-3">Notifications</h3>
+                <div class="settings-item">
+                    <div>
+                        <strong>Daily Check-in Reminders</strong>
+                        <p style="opacity: 0.7; font-size: 0.875rem;">Receive reminders to track your mood</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div>
+                        <strong>Educational Content</strong>
+                        <p style="opacity: 0.7; font-size: 0.875rem;">Weekly mental health tips and articles</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div>
+                        <strong>Appointment Reminders</strong>
+                        <p style="opacity: 0.7; font-size: 0.875rem;">Notifications about upcoming appointments</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="mb-3">Privacy & Security</h3>
+                <div class="settings-item">
+                    <div>
+                        <strong>Two-Factor Authentication</strong>
+                        <p style="opacity: 0.7; font-size: 0.875rem;">Add an extra layer of security</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div>
+                        <strong>Data Sharing</strong>
+                        <p style="opacity: 0.7; font-size: 0.875rem;">Share anonymized data for research</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <div class="form-group mt-3">
+                    <button class="btn btn-outline">Change Password</button>
+                    <button class="btn btn-outline" style="margin-left: 0.5rem;">Download My Data</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="mb-3">Preferences</h3>
+                <div class="form-group">
+                    <label>Language</label>
+                    <select>
+                        <option>English</option>
+                        <option>Spanish</option>
+                        <option>French</option>
+                        <option>German</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Theme</label>
+                    <select>
+                        <option>Light</option>
+                        <option>Dark</option>
+                        <option>Auto</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-section" style="border: 2px solid #ff4444; border-radius: 12px;">
+                <h3 class="mb-3" style="color: #ff4444;">Danger Zone</h3>
+                <p style="opacity: 0.7; margin-bottom: 1rem;">These actions cannot be undone</p>
+                <button class="btn" style="background-color: #ff4444; color: white;">Delete Account</button>
+            </div>
+        </div>
+    </div>
+```
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
